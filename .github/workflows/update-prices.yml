@@ -40,11 +40,11 @@ jobs:
             esac
           }
 
-          fetch_date "$TODAY"; TODAY_CODE=$HTTP_CODE
+          fetch_date "$TODAY" || true; TODAY_CODE=$HTTP_CODE
           if [ "$TODAY_CODE" = "200" ]; then
             echo "Fetched today's data ($TODAY)"
           else
-            fetch_date "$YESTERDAY"; YEST_CODE=$HTTP_CODE
+            fetch_date "$YESTERDAY" || true; YEST_CODE=$HTTP_CODE
             if [ "$YEST_CODE" = "200" ]; then
               echo "Fetched yesterday's data ($YESTERDAY) — today's ($TODAY) $(describe "$TODAY_CODE")"
             else
@@ -79,11 +79,11 @@ jobs:
             esac
           }
 
-          fetch_date "$TODAY"; TODAY_CODE=$HTTP_CODE
+          fetch_date "$TODAY" || true; TODAY_CODE=$HTTP_CODE
           if [ "$TODAY_CODE" = "200" ]; then
             echo "FETCH_FAILED=" >> $GITHUB_ENV
           else
-            fetch_date "$YESTERDAY"; YEST_CODE=$HTTP_CODE
+            fetch_date "$YESTERDAY" || true; YEST_CODE=$HTTP_CODE
             if [ "$YEST_CODE" = "200" ]; then
               echo "FETCH_FAILED=" >> $GITHUB_ENV
             else
